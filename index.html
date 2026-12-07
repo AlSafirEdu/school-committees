@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بيانات طلاب الصف الثالث الثانوي 2026/2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#6b7385;--line:#dde1e8;--lock:#eceef2;--accent:#2563eb;--edit:#fffbe6;--editline:#e6c84c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d222b;--text:#e8ebf1;--muted:#9099ab;--line:#323948;--lock:#262c37;--accent:#6d9bff;--edit:#2c2a17;--editline:#8a7a22}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1d222b;--text:#e8ebf1;--muted:#9099ab;--line:#323948;--lock:#262c37;--accent:#6d9bff;--edit:#2c2a17;--editline:#8a7a22}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+main{max-width:1100px;margin:0 auto;padding:20px 14px}
+h1{font-size:1.4rem;margin:0 0 4px;text-align:center}
+p.sub{margin:0 0 16px;color:var(--muted);font-size:.92rem;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button,label.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer}
+button.primary,label.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=file]{display:none}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:30px 16px;text-align:center;color:var(--muted);background:var(--card);margin-bottom:12px}
+.legend{display:flex;gap:14px;font-size:.85rem;color:var(--muted);margin:6px 0 10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-inline-end:5px;border:1px solid var(--line)}
+.wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:0;text-align:start;white-space:nowrap}
+th{padding:8px 10px;font-weight:600;font-size:.9rem}
+td.lock{background:var(--lock);color:var(--muted);padding:8px 10px;cursor:not-allowed}
+td.edit{background:var(--edit)}
+td.edit input{width:100%;min-width:110px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:8px 10px}
+td.edit input:focus{box-shadow:inset 0 0 0 2px var(--editline)}
+td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font-size:.8rem}
+.hidden{display:none!important}
+.stat{color:var(--muted);font-size:.88rem;margin-inline-start:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:6px 12px}.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.gs,.prow input,#lockIn{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text)}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px;margin-bottom:12px;display:grid;gap:8px}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.prow span{min-width:130px;font-size:.9rem}
+.msg{color:#d33;font-size:.88rem;min-height:1.2em}
+.hint{font-size:.82rem;color:var(--muted);margin:0 0 8px}
+.link{border:0;background:none;color:var(--accent);text-decoration:underline;padding:4px}
+.printonly{display:none}
+.teacher .adm{display:none!important}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ .noprint,.act{display:none!important}
+ .printonly{display:block;text-align:center;margin:6px 0}
+ body{background:#fff!important;color:#000!important}
+ td,th{white-space:normal;color:#000!important;background:#fff!important;border-color:#888!important;font-size:12px}
+ td.edit input{color:#000!important}
+ .wrap{overflow:visible;border:0}
+ footer{border-color:#888!important;color:#000!important}
+}
+</style>
+</head>
+<body>
+<main>
+  <header style="text-align:start;margin-bottom:14px;line-height:1.6"><div style="font-weight:700;font-size:1.05rem">إدارة طهطا التعليمية</div><div style="font-weight:600;font-size:.95rem;color:var(--muted)">مدرسة شطورة الثانوية المشتركة</div></header>
+  <h1>بيانات طلاب الصف الثالث الثانوي للعام الدراسي 2026/2027</h1>
+  <p class="sub noprint">البيانات الموجودة مقفلة، والخانات الفارغة تُملأ يدويًا ويُحفظ ما تدخله تلقائيًا.</p>
+
+  <div id="msg" class="drop hidden"></div>
+  <div id="drop" class="drop hidden">
+    <p>ارفع ملف إكسل بأسماء الطلاب (xlsx / xls / csv)</p>
+    <label class="btn primary">اختيار ملف<input id="file" type="file" accept=".xlsx,.xls,.csv"></label>
+  </div>
+  <div id="lock" class="drop hidden">
+    <p>🔒 أدخل كلمة السر الخاصة بلجنتك</p>
+    <input id="lockIn" type="password" autocomplete="off"> <button class="primary" id="lockGo">دخول</button>
+    <p class="msg" id="lockMsg"></p>
+    <button class="link" id="admToggle">دخول المشرف</button>
+    <div id="admForm" class="prow hidden" style="justify-content:center;margin-top:8px"><input id="admMail" type="email" dir="ltr" placeholder="البريد الإلكتروني"><input id="admPass" type="password" dir="ltr" placeholder="كلمة السر"><button class="primary" id="admGo">دخول</button></div>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="bar noprint">
+      <label class="btn adm">ملف جديد<input id="file2" type="file" accept=".xlsx,.xls,.csv"></label>
+      <button id="pwBtn" class="adm">🔑 الإعداد وكلمات السر</button>
+      <button id="addRow">＋ صف جديد</button>
+      <button id="hidBtn"></button>
+      <button id="xlAll" class="adm">⬇ إكسل (كل اللجان)</button>
+      <button id="xlOne" class="adm">⬇ إكسل (اللجنة المعروضة)</button>
+      <button id="prBtn" class="adm">🖨 طباعة / PDF</button>
+      <button id="logout">🔒 خروج</button>
+      <b id="who"></b><span class="stat" id="stat"></span><span class="stat" id="saved" style="margin:0"></span>
+    </div>
+    <div id="pwPanel" class="panel hidden adm noprint"></div>
+    <div class="tabs adm noprint" id="tabs"></div>
+    <p class="hint adm noprint">للطباعة PDF: اختر لجنة من الأزرار أعلاه، ثم اضغط «طباعة / PDF» واختر Save as PDF.</p>
+    <h2 class="printonly" id="pt"></h2>
+    <div class="legend noprint">
+      <span><i style="background:var(--lock)"></i>مقفل (للقراءة فقط)</span>
+      <span><i style="background:var(--edit);border-color:var(--editline)"></i>إدخال يدوي</span>
+    </div>
+    <div class="wrap"><table id="tbl"></table></div>
+  </div>
+  <footer style="text-align:center;margin-top:28px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem">إعداد مكتب التطوير بالمدرسة: أ/ علي عرابي - أ/ محمود خليفة</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder(), GN = '(بدون لجنة)';
+function b64(u){ u = new Uint8Array(u); let s = ''; for(let i=0;i<u.length;i+=8192) s += String.fromCharCode.apply(null, u.subarray(i,i+8192)); return btoa(s); }
+function ub(s){ return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+async function dk(p, salt){
+  const m = await crypto.subtle.importKey('raw', enc.encode(p), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:100000, hash:'SHA-256'}, m, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function seal(o, p){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await dk(p, salt), enc.encode(JSON.stringify(o)));
+  return {s:b64(salt), i:b64(iv), c:b64(ct), v:Date.now()};
+}
+async function openD(d, p){
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:ub(d.i)}, await dk(p, ub(d.s)), ub(d.c))));
+}
+
+const SB_URL = 'https://koduvrsfldegdvacpcjo.supabase.co', SB_KEY = 'sb_publishable_RRci2EeblKf21s9Hx_Y-yQ_bCZX57QW';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+let role = 'init', draft = false, poll = null;
+let headers = [], gcol = -1, order = [], com = {}, pw = {}, raw = [], cur = '__all', showHid = false, teacher = '', locV = {}, timers = {};
+
+function say(t){ const m = $('msg'); m.textContent = t; m.classList.toggle('hidden', !t); }
+function names(){ return role === 'teacher' ? [teacher] : (cur === '__all' ? order : [cur]); }
+
+function regroup(){
+  com = {}; order = [];
+  raw.forEach(r => {
+    const n = (gcol >= 0 && r[gcol].trim()) || GN;
+    if(!com[n]){ com[n] = {rows:[], filled:[], hid:[]}; order.push(n); }
+    com[n].rows.push(r.slice()); com[n].filled.push(r.map(v => v.trim() !== '')); com[n].hid.push(false);
+  });
+}
+
+function load(file){
+  const fr = new FileReader();
+  fr.onload = e => {
+    try{
+      const wb = XLSX.read(e.target.result, {type:'array'});
+      const data = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:''});
+      if(!data.length) return;
+      headers = data[0].map((h,i) => String(h || ('عمود ' + (i+1))));
+      raw = data.slice(1).map(r => headers.map((_,i) => r[i] === undefined ? '' : String(r[i]))).filter(r => r.some(v => v.trim() !== ''));
+      gcol = headers.findIndex(h => /لجنة|لجان|committee/i.test(h));
+      regroup(); pw = {}; draft = true; cur = '__all'; show(); openPanel();
+    }catch(err){ $('drop').firstElementChild.textContent = 'تعذّرت قراءة الملف، جرّب ملفًا آخر.'; }
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+function show(){
+  const has = headers.length > 0, appOn = has && (role === 'admin' || role === 'teacher');
+  $('lock').classList.toggle('hidden', role !== 'locked');
+  $('drop').classList.toggle('hidden', !(role === 'admin' && !has));
+  $('app').classList.toggle('hidden', !appOn);
+  document.body.classList.toggle('teacher', role === 'teacher');
+  $('who').textContent = role === 'teacher' ? 'اللجنة: ' + teacher : '';
+  if(appOn) render();
+}
+
+function tabs(){
+  const b = $('tabs'); b.innerHTML = '';
+  if(role !== 'admin') return;
+  ['__all', ...order].forEach(v => {
+    const x = document.createElement('button');
+    x.className = 'tab' + (v === cur ? ' on' : ''); x.textContent = v === '__all' ? 'كل اللجان' : v;
+    x.onclick = () => { cur = v; render(); }; b.appendChild(x);
+  });
+}
+
+function render(){
+  tabs();
+  const t = $('tbl'); t.innerHTML = '';
+  $('pt').textContent = role === 'teacher' ? 'اللجنة: ' + teacher : (cur === '__all' ? 'كل اللجان' : 'اللجنة: ' + cur);
+  const hr = document.createElement('tr'); hr.innerHTML = '<th class="rn">#</th>';
+  headers.forEach(h => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
+  const ah = document.createElement('th'); ah.className = 'act'; ah.textContent = 'الإجراء'; hr.appendChild(ah);
+  t.appendChild(hr);
+  let n = 0;
+  names().forEach(nm => {
+    const d = com[nm]; if(!d) return;
+    d.rows.forEach((row, r) => {
+      if(d.hid[r] && !showHid) return;
+      const tr = document.createElement('tr');
+      const rn = document.createElement('td'); rn.className = 'rn'; rn.textContent = ++n; tr.appendChild(rn);
+      row.forEach((v, c) => {
+        const td = document.createElement('td');
+        if(!d.filled[r][c]){
+          td.className = 'edit';
+          const i = document.createElement('input'); i.value = v;
+          i.oninput = () => { row[c] = i.value; touch(nm); stat(); };
+          td.appendChild(i);
+        } else { td.className = 'lock'; td.textContent = v; }
+        tr.appendChild(td);
+      });
+      const ac = document.createElement('td'); ac.className = 'act'; ac.style.padding = '4px 8px';
+      const b = document.createElement('button'); b.textContent = d.hid[r] ? '↩ استرجاع' : '✔ تم وإخفاء';
+      b.onclick = () => { d.hid[r] = !d.hid[r]; touch(nm); render(); };
+      ac.appendChild(b); tr.appendChild(ac);
+      if(d.hid[r]) tr.style.opacity = '.55';
+      t.appendChild(tr);
+    });
+  });
+  stat();
+}
+
+function stat(){
+  let tot = 0, dn = 0, nh = 0;
+  names().forEach(nm => { const d = com[nm]; if(!d) return;
+    d.rows.forEach((row, r) => { if(d.hid[r]) nh++; row.forEach((v, c) => { if(!d.filled[r][c]){ tot++; if(v.trim()) dn++; } }); }); });
+  $('stat').textContent = 'الخانات اليدوية المكتملة: ' + dn + ' من ' + tot;
+  $('hidBtn').textContent = (showHid ? '🙈 إخفاء المخفيين' : '👁 عرض المخفيين') + ' (' + nh + ')';
+}
+
+function touch(nm){
+  if(draft) return;
+  clearTimeout(timers[nm]); $('saved').textContent = '…';
+  timers[nm] = setTimeout(() => save(nm), 900);
+}
+async function save(nm){
+  try{
+    const d = await seal(com[nm], pw[nm]); locV[nm] = d.v;
+    const r = await sb.from('com').update({data:d}).eq('id', order.indexOf(nm)).select('id');
+    if(r.error || !r.data.length) throw (r.error || new Error('no rows'));
+    $('saved').textContent = '✔ تم الحفظ';
+  }catch(e){ $('saved').textContent = '⚠ تعذّر الحفظ، تحقق من الاتصال'; }
+}
+
+function stopPoll(){ if(poll){ clearInterval(poll); poll = null; } }
+function startPoll(){
+  stopPoll();
+  const tick = async () => {
+    if(role !== 'admin' || draft) return;
+    const r = await sb.from('com').select('id,data'); if(r.error) return;
+    let ch = false;
+    for(const row of r.data){
+      const n = order[row.id], dd = row.data;
+      if(!n || !pw[n] || !dd || (locV[n] && dd.v <= locV[n])) continue;
+      try{ com[n] = await openD(dd, pw[n]); locV[n] = dd.v; ch = true; }catch(e){}
+    }
+    if(ch && document.activeElement.tagName !== 'INPUT') show();
+  };
+  tick(); poll = setInterval(tick, 8000);
+}
+
+function openPanel(){ $('pwPanel').classList.remove('hidden'); buildPw(); }
+function buildPw(){
+  const p = $('pwPanel'); p.innerHTML = '';
+  const mk = (label, el) => { const r = document.createElement('div'); r.className = 'prow'; const l = document.createElement('span'); l.textContent = label; r.append(l, el); p.appendChild(r); return r; };
+  const s = document.createElement('select'); s.className = 'gs'; s.disabled = !draft;
+  if(gcol < 0) s.appendChild(new Option('— اختر —', -1));
+  headers.forEach((h,i) => s.appendChild(new Option(h, i)));
+  s.value = gcol; s.onchange = () => { gcol = +s.value; regroup(); buildPw(); render(); };
+  mk('عمود اللجنة', s);
+  order.forEach(n => { const i = document.createElement('input'); i.value = pw[n] || ''; i.oninput = () => pw[n] = i.value.trim(); mk(n, i); });
+  const row = document.createElement('div'); row.className = 'prow';
+  const g = document.createElement('button'); g.textContent = '🎲 توليد كلمات عشوائية';
+  g.onclick = () => { order.forEach(n => pw[n] = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); buildPw(); };
+  const k = document.createElement('button'); k.className = 'primary';
+  k.textContent = draft ? '🚀 نشر البيانات (يستبدل المنشور سابقًا)' : '💾 حفظ كلمات السر الجديدة';
+  k.onclick = publish; row.append(g, k); p.appendChild(row);
+  const m = document.createElement('div'); m.className = 'msg'; m.id = 'pwMsg'; p.appendChild(m);
+}
+async function publish(){
+  const m = $('pwMsg'), all = order.map(n => pw[n] || '');
+  if(gcol < 0 || !order.length){ m.textContent = 'اختر عمود اللجنة.'; return; }
+  if(all.some(x => x.length < 4)){ m.textContent = 'أدخل كلمة سر (4 أحرف على الأقل) لكل لجنة.'; return; }
+  if(new Set(all).size !== all.length){ m.textContent = 'يجب أن تكون كلمات السر مختلفة عن بعضها.'; return; }
+  m.textContent = 'جارٍ النشر…';
+  try{
+    const rows = [];
+    for(let i = 0; i < order.length; i++){ const d = await seal(com[order[i]], pw[order[i]]); locV[order[i]] = d.v; rows.push({id:i, data:d}); }
+    let r = await sb.from('meta').upsert({id:1, data:{headers, gcol, order, v:Date.now()}}); if(r.error) throw r.error;
+    r = await sb.from('com').upsert(rows); if(r.error) throw r.error;
+    r = await sb.from('com').delete().gte('id', order.length); if(r.error) throw r.error;
+    r = await sb.from('secrets').upsert({id:1, data:{pw}}); if(r.error) throw r.error;
+    draft = false; $('pwPanel').classList.add('hidden'); startPoll(); show();
+  }catch(e){ m.textContent = '⚠ فشل النشر: ' + (e.message || ''); }
+}
+
+async function tryLogin(){
+  const v = $('lockIn').value.trim(); $('lockIn').value = ''; if(!v) return;
+  $('lockMsg').textContent = 'جارٍ التحقق…';
+  if(!order.length){ $('lockMsg').textContent = 'لم يتم نشر البيانات بعد'; return; }
+  const r = await sb.from('com').select('id,data');
+  if(r.error){ $('lockMsg').textContent = 'تعذّر الاتصال، حاول مرة أخرى'; return; }
+  for(const row of r.data){
+    const n = order[row.id]; if(!n) continue;
+    try{
+      const data = await openD(row.data, v);
+      teacher = n; pw[n] = v; com[n] = data; locV[n] = row.data.v;
+      role = 'teacher'; cur = n; $('lockMsg').textContent = ''; show(); return;
+    }catch(e){}
+  }
+  $('lockMsg').textContent = 'كلمة السر غير صحيحة';
+}
+async function admLogin(){
+  const r = await sb.auth.signInWithPassword({email:$('admMail').value.trim(), password:$('admPass').value});
+  if(r.error){ $('lockMsg').textContent = 'بيانات المشرف غير صحيحة'; return; }
+  $('admPass').value = ''; $('lockMsg').textContent = ''; await boot();
+}
+
+function xl(one){
+  const wb = XLSX.utils.book_new(), ns = (one && cur !== '__all') ? [cur] : order;
+  ns.forEach((n, i) => {
+    const d = com[n]; if(!d) return;
+    let sn = n.replace(/[\[\]:*?\/\\]/g, '-').slice(0, 25) || ('لجنة ' + (i+1));
+    if(wb.SheetNames.includes(sn)) sn += ' ' + (i+1);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([headers, ...d.rows]), sn);
+  });
+  if(!wb.SheetNames.length) return;
+  const name = (ns.length === 1 ? 'لجنة-' + ns[0].replace(/[\/\\]/g, '-') : 'بيانات-الطلاب-كل-اللجان') + '.xlsx';
+  const blob = new Blob([XLSX.write(wb, {type:'array', bookType:'xlsx'})], {type:'application/octet-stream'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+$('addRow').onclick = () => {
+  const nm = role === 'teacher' ? teacher : cur, d = com[nm];
+  if(!d){ $('saved').textContent = 'اختر لجنة محددة أولًا'; return; }
+  const r = headers.map(() => ''); if(nm !== GN) r[gcol] = nm;
+  d.rows.push(r); d.filled.push(headers.map((_, i) => i === gcol && nm !== GN)); d.hid.push(false);
+  touch(nm); render();
+};
+$('hidBtn').onclick = () => { showHid = !showHid; render(); };
+$('pwBtn').onclick = () => { const p = $('pwPanel'); if(p.classList.contains('hidden')) openPanel(); else p.classList.add('hidden'); };
+$('xlAll').onclick = () => xl(false);
+$('xlOne').onclick = () => xl(true);
+$('logout').onclick = async () => {
+  if(role === 'admin'){ await sb.auth.signOut(); stopPoll(); draft = false; com = {}; pw = {}; await boot(); }
+  else { role = 'locked'; com = {}; pw = {}; teacher = ''; show(); }
+};
+$('prBtn').onclick = () => window.print();
+$('admToggle').onclick = () => $('admForm').classList.toggle('hidden');
+$('admGo').onclick = admLogin;
+$('admPass').onkeydown = e => { if(e.key === 'Enter') admLogin(); };
+$('lockGo').onclick = tryLogin;
+$('lockIn').onkeydown = e => { if(e.key === 'Enter') tryLogin(); };
+['file','file2'].forEach(id => $(id).onchange = e => { if(e.target.files[0]) load(e.target.files[0]); e.target.value = ''; });
+
+async function boot(){
+  try{
+    const ses = (await sb.auth.getSession()).data.session;
+    const m = await sb.from('meta').select('data').eq('id', 1).maybeSingle();
+    if(m.error) throw m.error;
+    headers = []; order = []; gcol = -1;
+    if(m.data){ const md = m.data.data; headers = md.headers; gcol = md.gcol; order = md.order; }
+    if(ses){
+      role = 'admin'; draft = false; pw = {}; com = {}; locV = {};
+      if(m.data){
+        const s = await sb.from('secrets').select('data').eq('id', 1).maybeSingle();
+        pw = (s.data && s.data.data.pw) || {}; startPoll();
+      }
+      $('admForm').classList.add('hidden');
+    } else role = 'locked';
+    show();
+  }catch(e){ role = 'locked'; show(); $('lockMsg').textContent = 'تعذّر الاتصال بقاعدة البيانات'; }
+}
+boot();
+</script>
+</body>
+</html>

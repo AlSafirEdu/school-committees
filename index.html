@@ -47,7 +47,7 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
 @media print{
  @page{size:A4 landscape;margin:12mm 10mm 14mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:10px;color:#444}}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .noprint,.act{display:none!important}
+ .noprint,.act,.np{display:none!important}
  body{background:#fff!important;color:#000!important;font-size:13px}
  main{max-width:none;padding:0}
  header{margin-bottom:6px!important}
@@ -58,11 +58,11 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
  table{min-width:0;width:100%;border-collapse:collapse}
  thead{display:table-header-group}
  tr{break-inside:avoid;page-break-inside:avoid}
- th,td{white-space:normal;word-break:break-word;color:#000!important;background:#fff!important;border:1px solid #000!important;font-size:12.5px;padding:5px 7px!important;height:26px}
+ th,td{white-space:nowrap;color:#000!important;background:#fff!important;border:1px solid #000!important;font-size:11.5px;padding:4px 6px!important;height:24px}
  th{background:#e5e7eb!important;font-weight:700;text-align:center}
  td.rn,th.rn{width:30px;text-align:center}
  td.edit input{display:none}
- td.edit .pv{display:block;min-height:1.3em}
+ td.edit .pv{display:block;min-height:1.3em;white-space:nowrap}
  tr.grp{break-before:page;page-break-before:always}
  tr.grp:first-child{break-before:auto;page-break-before:auto}
  tr.grp td{background:#f3f4f6!important;font-weight:700;text-align:start}
@@ -99,10 +99,12 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
       <button id="xlAll" class="adm">⬇ إكسل (كل اللجان)</button>
       <button id="xlOne" class="adm">⬇ إكسل (اللجنة المعروضة)</button>
       <button id="prBtn" class="adm">🖨 طباعة / PDF</button>
+      <button id="hpBtn" class="adm">⚙ أعمدة الطباعة</button>
       <button id="logout">🔒 خروج</button>
       <b id="who"></b><span class="stat" id="stat"></span><span class="stat" id="saved" style="margin:0"></span>
     </div>
     <div id="pwPanel" class="panel hidden adm noprint"></div>
+    <div id="hpPanel" class="panel hidden adm noprint"></div>
     <div class="tabs adm noprint" id="tabs"></div>
     <p class="hint adm noprint">للطباعة PDF: اختر لجنة من الأزرار أعلاه، ثم اضغط «طباعة / PDF» واختر Save as PDF.</p>
     <h2 class="printonly" id="pt"></h2>
@@ -137,7 +139,7 @@ async function openD(d, p){
 
 const SB_URL = 'https://koduvrsfldegdvacpcjo.supabase.co', SB_KEY = 'sb_publishable_RRci2EeblKf21s9Hx_Y-yQ_bCZX57QW';
 const sb = supabase.createClient(SB_URL, SB_KEY);
-let role = 'init', draft = false, poll = null, editAll = false;
+let role = 'init', draft = false, poll = null, editAll = false, hp = new Set(), hpKey = '';
 let headers = [], gcol = -1, order = [], com = {}, pw = {}, raw = [], cur = '__all', showHid = false, teacher = '', locV = {}, timers = {};
 
 function say(t){ const m = $('msg'); m.textContent = t; m.classList.toggle('hidden', !t); }
@@ -178,6 +180,20 @@ function show(){
   if(appOn) render();
 }
 
+function initHp(){
+  let sv = null; try{ sv = JSON.parse(localStorage.getItem('hp:' + hpKey)); }catch(e){}
+  hp = new Set(Array.isArray(sv) ? sv : headers.map((h,i) => /الصف|النوع/.test(h) ? i : -1).filter(i => i >= 0));
+}
+function buildHp(){
+  const p = $('hpPanel'); p.innerHTML = '<div class="hint">حدّد الأعمدة التي لا تظهر في الطباعة (تبقى ظاهرة على الشاشة):</div>';
+  const w = document.createElement('div'); w.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px 16px';
+  headers.forEach((h, c) => {
+    const l = document.createElement('label'), k = document.createElement('input'); k.type = 'checkbox'; k.checked = hp.has(c);
+    k.onchange = () => { if(k.checked) hp.add(c); else hp.delete(c); try{ localStorage.setItem('hp:' + hpKey, JSON.stringify([...hp])); }catch(e){} render(); };
+    l.append(k, ' ' + h); w.appendChild(l);
+  });
+  p.appendChild(w);
+}
 function tabs(){
   const b = $('tabs'); b.innerHTML = '';
   if(role !== 'admin') return;
@@ -189,11 +205,12 @@ function tabs(){
 }
 
 function render(){
+  const hk = headers.join('|'); if(hk !== hpKey){ hpKey = hk; initHp(); }
   tabs();
   const t = $('tbl'); t.innerHTML = '';
   $('pt').textContent = role === 'teacher' ? 'اللجنة: ' + teacher : (cur === '__all' ? 'كل اللجان' : 'اللجنة: ' + cur);
   const hr = document.createElement('tr'); hr.innerHTML = '<th class="rn">#</th>';
-  headers.forEach(h => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
+  headers.forEach((h, c) => { const th = document.createElement('th'); th.textContent = h; if(hp.has(c)) th.className = 'np'; hr.appendChild(th); });
   const ah = document.createElement('th'); ah.className = 'act'; ah.textContent = 'الإجراء'; hr.appendChild(ah);
   const th0 = document.createElement('thead'); th0.appendChild(hr); t.appendChild(th0);
   const tb = document.createElement('tbody'); t.appendChild(tb);
@@ -208,12 +225,12 @@ function render(){
       row.forEach((v, c) => {
         const td = document.createElement('td');
         if(!d.filled[r][c] || (role === 'admin' && editAll)){
-          td.className = 'edit';
+          td.className = 'edit' + (hp.has(c) ? ' np' : '');
           const i = document.createElement('input'); i.value = v;
           const pv = document.createElement('span'); pv.className = 'pv'; pv.textContent = v;
           i.oninput = () => { row[c] = i.value; pv.textContent = i.value; touch(nm); stat(); };
           td.append(i, pv);
-        } else { td.className = 'lock'; td.textContent = v; }
+        } else { td.className = 'lock' + (hp.has(c) ? ' np' : ''); td.textContent = v; }
         tr.appendChild(td);
       });
       const ac = document.createElement('td'); ac.className = 'act'; ac.style.padding = '4px 8px';
@@ -355,6 +372,7 @@ $('logout').onclick = async () => {
   else { role = 'locked'; com = {}; pw = {}; teacher = ''; show(); }
 };
 $('prBtn').onclick = () => window.print();
+$('hpBtn').onclick = () => { const p = $('hpPanel'); if(p.classList.contains('hidden')){ buildHp(); p.classList.remove('hidden'); } else p.classList.add('hidden'); };
 $('editBtn').onclick = () => { editAll = !editAll; $('editBtn').textContent = editAll ? '🔒 إيقاف تعديل المقفل' : '✏️ تعديل البيانات المقفلة'; render(); };
 $('admToggle').onclick = () => $('admForm').classList.toggle('hidden');
 $('admGo').onclick = admLogin;
@@ -362,6 +380,20 @@ $('admPass').onkeydown = e => { if(e.key === 'Enter') admLogin(); };
 $('lockGo').onclick = tryLogin;
 $('lockIn').onkeydown = e => { if(e.key === 'Enter') tryLogin(); };
 ['file','file2'].forEach(id => $(id).onchange = e => { if(e.target.files[0]) load(e.target.files[0]); e.target.value = ''; });
+
+window.onbeforeprint = () => {
+  const t = $('tbl'); if(!t || !headers.length) return;
+  let est = 34;
+  headers.forEach((h, c) => {
+    let m = h.length;
+    names().forEach(nm => { const d = com[nm]; if(!d) return;
+      d.rows.forEach((row, r) => { if(d.hid[r] && !showHid) return; m = Math.max(m, String(row[c]).length); }); });
+    est += m * 6.8 + 14;
+  });
+  const z = Math.max(.4, Math.min(1, 1030 / est));
+  t.style.zoom = z; t.style.width = (100 / z) + '%';
+};
+window.onafterprint = () => { const t = $('tbl'); t.style.zoom = ''; t.style.width = ''; };
 
 async function boot(){
   try{

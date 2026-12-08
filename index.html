@@ -43,15 +43,30 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
 .link{border:0;background:none;color:var(--accent);text-decoration:underline;padding:4px}
 .printonly{display:none}
 .teacher .adm{display:none!important}
+.pv{display:none}
 @media print{
- @page{size:A4 landscape;margin:10mm}
+ @page{size:A4 landscape;margin:12mm 10mm 14mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:10px;color:#444}}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .noprint,.act{display:none!important}
- .printonly{display:block;text-align:center;margin:6px 0}
- body{background:#fff!important;color:#000!important}
- td,th{white-space:normal;color:#000!important;background:#fff!important;border-color:#888!important;font-size:12px}
- td.edit input{color:#000!important}
- .wrap{overflow:visible;border:0}
- footer{border-color:#888!important;color:#000!important}
+ body{background:#fff!important;color:#000!important;font-size:13px}
+ main{max-width:none;padding:0}
+ header{margin-bottom:6px!important}
+ header div{color:#000!important}
+ h1{font-size:17px;margin:4px 0}
+ .printonly{display:block;text-align:center;margin:4px 0 8px;font-size:14px;font-weight:600}
+ .wrap{overflow:visible;border:0;background:none}
+ table{min-width:0;width:100%;border-collapse:collapse}
+ thead{display:table-header-group}
+ tr{break-inside:avoid;page-break-inside:avoid}
+ th,td{white-space:normal;word-break:break-word;color:#000!important;background:#fff!important;border:1px solid #000!important;font-size:12.5px;padding:5px 7px!important;height:26px}
+ th{background:#e5e7eb!important;font-weight:700;text-align:center}
+ td.rn,th.rn{width:30px;text-align:center}
+ td.edit input{display:none}
+ td.edit .pv{display:block;min-height:1.3em}
+ tr.grp{break-before:page;page-break-before:always}
+ tr.grp:first-child{break-before:auto;page-break-before:auto}
+ tr.grp td{background:#f3f4f6!important;font-weight:700;text-align:start}
+ footer{margin-top:10px!important;padding-top:6px!important;border-top:1px solid #000!important;color:#000!important;font-size:11px!important}
 }
 </style>
 </head>
@@ -80,6 +95,7 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
       <button id="pwBtn" class="adm">🔑 الإعداد وكلمات السر</button>
       <button id="addRow">＋ صف جديد</button>
       <button id="hidBtn"></button>
+      <button id="editBtn" class="adm">✏️ تعديل البيانات المقفلة</button>
       <button id="xlAll" class="adm">⬇ إكسل (كل اللجان)</button>
       <button id="xlOne" class="adm">⬇ إكسل (اللجنة المعروضة)</button>
       <button id="prBtn" class="adm">🖨 طباعة / PDF</button>
@@ -121,7 +137,7 @@ async function openD(d, p){
 
 const SB_URL = 'https://koduvrsfldegdvacpcjo.supabase.co', SB_KEY = 'sb_publishable_RRci2EeblKf21s9Hx_Y-yQ_bCZX57QW';
 const sb = supabase.createClient(SB_URL, SB_KEY);
-let role = 'init', draft = false, poll = null;
+let role = 'init', draft = false, poll = null, editAll = false;
 let headers = [], gcol = -1, order = [], com = {}, pw = {}, raw = [], cur = '__all', showHid = false, teacher = '', locV = {}, timers = {};
 
 function say(t){ const m = $('msg'); m.textContent = t; m.classList.toggle('hidden', !t); }
@@ -179,21 +195,24 @@ function render(){
   const hr = document.createElement('tr'); hr.innerHTML = '<th class="rn">#</th>';
   headers.forEach(h => { const th = document.createElement('th'); th.textContent = h; hr.appendChild(th); });
   const ah = document.createElement('th'); ah.className = 'act'; ah.textContent = 'الإجراء'; hr.appendChild(ah);
-  t.appendChild(hr);
+  const th0 = document.createElement('thead'); th0.appendChild(hr); t.appendChild(th0);
+  const tb = document.createElement('tbody'); t.appendChild(tb);
   let n = 0;
   names().forEach(nm => {
     const d = com[nm]; if(!d) return;
+    if(role === 'admin' && cur === '__all'){ const g = document.createElement('tr'); g.className = 'grp'; const gt = document.createElement('td'); gt.colSpan = headers.length + 2; gt.textContent = 'اللجنة: ' + nm; g.appendChild(gt); tb.appendChild(g); }
     d.rows.forEach((row, r) => {
       if(d.hid[r] && !showHid) return;
       const tr = document.createElement('tr');
       const rn = document.createElement('td'); rn.className = 'rn'; rn.textContent = ++n; tr.appendChild(rn);
       row.forEach((v, c) => {
         const td = document.createElement('td');
-        if(!d.filled[r][c]){
+        if(!d.filled[r][c] || (role === 'admin' && editAll)){
           td.className = 'edit';
           const i = document.createElement('input'); i.value = v;
-          i.oninput = () => { row[c] = i.value; touch(nm); stat(); };
-          td.appendChild(i);
+          const pv = document.createElement('span'); pv.className = 'pv'; pv.textContent = v;
+          i.oninput = () => { row[c] = i.value; pv.textContent = i.value; touch(nm); stat(); };
+          td.append(i, pv);
         } else { td.className = 'lock'; td.textContent = v; }
         tr.appendChild(td);
       });
@@ -202,9 +221,10 @@ function render(){
       b.onclick = () => { d.hid[r] = !d.hid[r]; touch(nm); render(); };
       ac.appendChild(b); tr.appendChild(ac);
       if(d.hid[r]) tr.style.opacity = '.55';
-      t.appendChild(tr);
+      tb.appendChild(tr);
     });
   });
+  $('pt').textContent += ' — عدد الطلاب: ' + n + ' — ' + new Date().toLocaleDateString('ar-EG');
   stat();
 }
 
@@ -335,6 +355,7 @@ $('logout').onclick = async () => {
   else { role = 'locked'; com = {}; pw = {}; teacher = ''; show(); }
 };
 $('prBtn').onclick = () => window.print();
+$('editBtn').onclick = () => { editAll = !editAll; $('editBtn').textContent = editAll ? '🔒 إيقاف تعديل المقفل' : '✏️ تعديل البيانات المقفلة'; render(); };
 $('admToggle').onclick = () => $('admForm').classList.toggle('hidden');
 $('admGo').onclick = admLogin;
 $('admPass').onkeydown = e => { if(e.key === 'Enter') admLogin(); };
@@ -350,7 +371,7 @@ async function boot(){
     headers = []; order = []; gcol = -1;
     if(m.data){ const md = m.data.data; headers = md.headers; gcol = md.gcol; order = md.order; }
     if(ses){
-      role = 'admin'; draft = false; pw = {}; com = {}; locV = {};
+      role = 'admin'; draft = false; editAll = false; pw = {}; com = {}; locV = {};
       if(m.data){
         const s = await sb.from('secrets').select('data').eq('id', 1).maybeSingle();
         pw = (s.data && s.data.data.pw) || {}; startPoll();
@@ -364,4 +385,3 @@ boot();
 </script>
 </body>
 </html>
-

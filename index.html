@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>بيانات طلاب الصف الثالث الثانوي 2026/2027</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--text:#1d2330;--muted:#6b7385;--line:#dde1e8;--lock:#eceef2;--accent:#2563eb;--edit:#fffbe6;--editline:#e6c84c;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -44,6 +45,33 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
 .printonly{display:none}
 .teacher .adm{display:none!important}
 .pv{display:none}
+/* ===== مظهر الشاشة ===== */
+:root{--hero1:#1e3a8a;--hero2:#2563eb;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07);--r:14px}
+body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:var(--r);padding:16px 20px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.hero .org{border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:8px;line-height:1.6}
+.hero .o1{font-weight:700;font-size:1.05rem}.hero .o2{font-size:.92rem;opacity:.88}
+.hero h1{color:#fff;font-size:1.3rem;margin:12px 0 4px;text-align:center;line-height:1.5}
+.hero p.sub{color:#dbe6ff;margin:0;font-size:.86rem}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow)}
+button,label.btn{font-weight:600;font-size:.88rem;transition:border-color .15s,color .15s,filter .15s}
+button:hover,label.btn:hover{border-color:var(--accent);color:var(--accent)}
+button.primary:hover,label.btn.primary:hover,.tab.on:hover{color:#fff;filter:brightness(1.1)}
+.tabs{gap:8px}.tab{border-radius:999px;padding:6px 16px}
+.stat{background:var(--lock);padding:3px 12px;border-radius:999px;font-weight:600}
+#stat:empty,#saved:empty{display:none}
+.drop{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);max-width:540px;margin:24px auto}
+#drop{border:2px dashed var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+#lockIn{width:min(260px,100%);text-align:center;letter-spacing:.2em;font-size:1.1rem}
+.wrap{max-height:72vh;overflow:auto;box-shadow:var(--shadow);border-radius:var(--r)}
+thead th{background:var(--lock);position:sticky;top:0;z-index:1;color:var(--text)}
+tbody tr:nth-child(even) td.lock{background:color-mix(in srgb,var(--lock) 65%,var(--card))}
+tbody tr:hover td.lock{background:color-mix(in srgb,var(--accent) 12%,var(--lock))}
+td.act button{padding:4px 10px;font-size:.8rem}
+tr.grp td{background:var(--lock);font-weight:700;padding:8px 12px}
+.legend{margin:10px 2px}
+footer{font-size:.85rem}
+@media (max-width:600px){main{padding:12px 8px}.hero h1{font-size:1.1rem}.bar{gap:6px}button,label.btn{padding:7px 10px}}
 @media print{
  @page{size:A4 landscape;margin:12mm 10mm 14mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font-size:10px;color:#444}}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -51,10 +79,14 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
  body{background:#fff!important;color:#000!important;font-size:13px}
  main{max-width:none;padding:0}
  header{margin-bottom:6px!important}
- header div{color:#000!important}
+ .hero{background:none!important;box-shadow:none!important;padding:0!important;margin-bottom:6px!important;border-radius:0!important}
+ .hero *{color:#000!important}
+ .hero .org{border:0!important;padding:0!important}
+ .hero h1{font-size:17px!important;margin:4px 0!important}
  h1{font-size:17px;margin:4px 0}
  .printonly{display:block;text-align:center;margin:4px 0 8px;font-size:14px;font-weight:600}
- .wrap{overflow:visible;border:0;background:none}
+ .wrap{overflow:visible;max-height:none!important;border:0;background:none;box-shadow:none}
+ thead th{position:static!important}
  table{min-width:0;width:100%;border-collapse:collapse}
  thead{display:table-header-group}
  tr{break-inside:avoid;page-break-inside:avoid}
@@ -72,9 +104,9 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
 </head>
 <body>
 <main>
-  <header style="text-align:start;margin-bottom:14px;line-height:1.6"><div style="font-weight:700;font-size:1.05rem">إدارة طهطا التعليمية</div><div style="font-weight:600;font-size:.95rem;color:var(--muted)">مدرسة شطورة الثانوية المشتركة</div></header>
-  <h1>بيانات طلاب الصف الثالث الثانوي للعام الدراسي 2026/2027</h1>
-  <p class="sub noprint">البيانات الموجودة مقفلة، والخانات الفارغة تُملأ يدويًا ويُحفظ ما تدخله تلقائيًا.</p>
+  <header class="hero"><div class="org"><div class="o1">إدارة طهطا التعليمية</div><div class="o2">مدرسة شطورة الثانوية المشتركة</div></div>
+    <h1>بيانات طلاب الصف الثالث الثانوي للعام الدراسي 2026/2027</h1>
+    <p class="sub noprint">البيانات الموجودة مقفلة، والخانات الفارغة تُملأ يدويًا ويُحفظ ما تدخله تلقائيًا.</p></header>
 
   <div id="msg" class="drop hidden"></div>
   <div id="drop" class="drop hidden">
@@ -82,7 +114,7 @@ td.rn,th.rn{width:42px;text-align:center;color:var(--muted);padding:8px 4px;font
     <label class="btn primary">اختيار ملف<input id="file" type="file" accept=".xlsx,.xls,.csv"></label>
   </div>
   <div id="lock" class="drop hidden">
-    <p>🔒 أدخل كلمة السر الخاصة بلجنتك</p>
+    <p style="font-size:1.1rem;font-weight:700;color:var(--text);margin-top:0">🔒 أدخل كلمة السر الخاصة بلجنتك</p>
     <input id="lockIn" type="password" autocomplete="off"> <button class="primary" id="lockGo">دخول</button>
     <p class="msg" id="lockMsg"></p>
     <button class="link" id="admToggle">دخول المشرف</button>
